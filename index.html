@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    #inputText{
+      width:70%;
+      padding: 8px; 
+      font-size: 30px;
+      font-weight: bold;
+      display: block;
+      color: black;
+      cursor: pointer;
+      margin: 20px auto;
+       text-align: center;
+      border: 3px solid black;
+    }
+    .btn{
+        margin: 30px;
+        padding: 4px 12px;
+        font-size:30px;
+        cursor: pointer;
+        border: 2px solid black;
+        border-radius: 8px;
+        background-color: blueviolet;
+        color: aliceblue;
+        width: 220px;
+    }
+    .btn:hover{
+        color: black;
+        background-color: white;
+        cursor: pointer;
+        transition-duration: 1s;
+        font-weight: bold;
+    }
+    #resultParagraph{
+     font-size: 40px;
+     margin-left: 20%;
+     justify-content: center;
+
+    }
+    .btnn{
+        margin-left: 20%;
+        justify-content:space-around;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-top: 20px;
+    }
+    .h2{
+        text-align: center;
+        font-size: 50px;
+    }
+    .color{
+        background-color: pink;
+    }
+
+    </style>
+</head>
+<body>
+    <h1 class="h2">**  <span class="color"> Text Transformer Tool </span>**</h1>
+    <div class="h1">
+    <input type="text" id="inputText" placeholder="Enter text here">
+    </div>
+     <h2><p id="resultParagraph">Result :</p></h2>
+    <div class="btnn">
+   
+    <button class="btn" onclick="upperCase()">UPPERCASE</button>
+    <button class="btn" onclick="lowerCase()">LOWERCASE</button>
+    <button class="btn" onclick="reverseText()">REVERSE</button><br/>
+    <button class="btn" onclick="textLength()">LENGTH</button>
+    <button class="btn" onclick="wordCount()">WORD</button>
+    <button class="btn" onclick="clearText()">CLEAR</button>
+
+    </div>
+    
+    
+</body>
+<script>
+const inputElement = document.getElementById("inputText");
+const resultParagraph = document.getElementById("resultParagraph");
+const upperCase = () =>{
+    resultParagraph.innerText= inputElement.value.toUpperCase();
+};
+const lowerCase = () =>{
+resultParagraph.innerText= inputElement.value.toLowerCase();
+};
+const textLength = () =>{
+    
+    resultParagraph.innerText=`Length:${inputElement.value.length}`;
+};
+const reverseText = () =>{
+    resultParagraph.innerText= 
+    inputElement.value.
+    split("").
+    reverse().
+    join("");
+};
+const wordCount = () =>{
+    const words= inputElement.value.split(" ");
+    resultParagraph.innerText=`Word Count:${words.length}`;
+};
+const clearText = () =>{
+    inputElement.value ="";
+    resultParagraph.innerText="Result will be display here.";
+};
+</script>
+</html>
